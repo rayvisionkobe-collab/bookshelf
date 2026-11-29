@@ -1,0 +1,30 @@
+name: bookshelf-ocr
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'B / B+ / C'
+        required: true
+        default: 'B'
+        type: choice
+        options:
+          - B
+          - B+
+          - C
+
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show mode
+        run: |
+          echo "mode=${{ inputs.mode }}"
+          echo "B = 部分自動"
+          echo "B+ = Flash-Lite で分割 + Hydrogen で硬い背表紙だけ再読"
+          echo "C = Hydrogen で全部"
+      - name: Note
+        run: |
+          echo "写真はこの画面のプレビューのみ。追加後に消去できる。"
+          echo "重複はタイトル OR 著者。ISBN は補助だけ。"

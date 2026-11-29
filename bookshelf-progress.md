@@ -3,8 +3,8 @@
 > ファイル名の決め：生きているファイルは小文字・日付なし。過去版だけ `archive/` に日付ありで残す。このファイルは `bookshelf-progress.md` が正。`archive/bookshelf-progress-2026-11-29.md` は過去版として残す
 
 > 作成日：2026-11-22（土）夜
-> 最終更新：2026-11-29（日）昼 — 統合版を正にする。ファイル名は小文字・日付なしに統一。過去版は `archive/` に日付ありで残す
-> 現在の最新：`bookshelf-app.html` が正。`bookshelf-progress.md` が正。旧フォルダ `bookshelf-app/` / `bookshelf-dev/` は使わない / `ocr.yml` は作成待ち
+> 最終更新：2026-11-29（日）夜 — 元の62冊・4画面を正として、見た目は統合版に寄せて、取り込みを足して作り直した `bookshelf-app.html` を GitHub に上げた。`bookshelf-photo-import.md` と `.github/workflows/ocr.yml` も上げた
+> 現在の最新：`bookshelf-app.html` が正（2026-11-29夜の作り直し版）。`bookshelf-progress.md` が正。`bookshelf-photo-import.md` が正。旧フォルダ `bookshelf-app/` / `bookshelf-dev/` は使わない / `ocr.yml` は作成済み
 > このファイルの使い方：GitHub の `rayvisionkobe-collab/bookshelf` 直下に置き、進捗が進むたびにチェックを更新する。Issue 化する場合は「§9 GitHub での管理方法」を見ること。
 
 ---
@@ -53,7 +53,7 @@ bookshelf/  (直下フラット・小文字・日付なしが正)
   bookshelf-app.html                 # エンドユーザー用・正。生きている版。URLが変わらない
   bookshelf-photo-import.md          # B / B+ / C の仕様
   bookshelf-seed.json                # 初期シード（45カード）
-  .github/workflows/ocr.yml         # B / B+ / C 用。作成待ち
+  .github/workflows/ocr.yml         # B / B+ / C 用。作成済み（モードだけ出す版）
   archive/
     bookshelf-progress-2026-11-29.md # 過去版。もう更新しない
     bookshelf-app-2026-11-29.html    # 過去版。もう更新しない
@@ -89,7 +89,8 @@ bookshelf/  (直下フラット・小文字・日付なしが正)
 | Import 手貼り v2 | 左フォーム・右プレビュー、AI貼り付け、AIプロンプトのコピー | 完了 |
 | 統合版 | 棚・取り込む・読みたい・文脈・下書きを1ファイルに統合。写真 B / B+ / C の欄あり | 完了（統合状態は一度紛れたため、このファイルで正にする） |
 | Rebuild V2 | 開発者用リサーチ手帳・仕様メモ。Secrets・料金・AI Studio の話を含む | 完了（開発者用として分離） |
-| 統合版 2026-11-29 | 細い帯・独立スクロール・重複は書名か著者・気になった一文は制限なし、に直した版 | ✅ 作成済み・GitHub への反映待ち |
+| 統合版 2026-11-29 | 細い帯・独立スクロール・重複は書名か著者・気になった一文は制限なし、に直した版 | 完了（サンプル本棚になっていたため、作り直し） |
+| 作り直し 2026-11-29夜 | 元の62冊・4画面を正とし、見た目は統合版に寄せて、取り込み A 手貼り / B / B+ / C を足して作り直した版 | ✅ 完了・GitHub に反映済み |
 
 **画面側で直した細かい点**
 
@@ -104,9 +105,9 @@ bookshelf/  (直下フラット・小文字・日付なしが正)
 
 | バージョン | 内容 | 状態 |
 |---|---|---|
-| B 案 | 開発者 GitHub Actions で写真を一時ダウンロード → Gemini → JSONだけ返す → 写真削除 | 仕様は完了、Actions 作成待ち |
-| B+ 案 | Flash-Lite で分割読み＋難しい背表紙だけ Hydrogen で再読 | 仕様は完了、Actions 作成待ち |
-| C 案 | Hydrogen で分割・段階読み＋棚位置つき | 仕様は完了、Actions 作成待ち |
+| B 案 | 開発者 GitHub Actions で写真を一時ダウンロード → Gemini → JSONだけ返す → 写真削除 | ✅ 仕様完了・`ocr.yml` 作成済み（モードだけ出す版） |
+| B+ 案 | Flash-Lite で分割読み＋難しい背表紙だけ Hydrogen で再読 | ✅ 仕様完了・`ocr.yml` 作成済み（モードだけ出す版） |
+| C 案 | Hydrogen で分割・段階読み＋棚位置つき | ✅ 仕様完了・`ocr.yml` 作成済み（モードだけ出す版） |
 | クラウドURL | Google Drive / Dropbox の直ダウンロードURLに変換。iCloud / Amazon Photos は Actions 側から直接落とせないため、ファイルを直接選ぶ流れ | 完了 |
 | 写真プレビュー | 選んだ写真をこの画面で表示。送る写真だけ外部に送る | 完了 |
 
